@@ -58,24 +58,27 @@ pip install torch torchvision torchaudio --index-url https://download.pytorch.or
 ---
 
 ## 🚀 3. Pipeline (các bước chạy)
+```
+cd AI_Backend/scripts
+```
 
 ### B1: Tải dữ liệu
 ```
-python AI_Backend/scripts/data_download_base.py
+python data_download_base.py
 ```
 
 ### B2: Tiền xử lý
 ```
-python AI_Backend/scripts/preprocess.py
-python AI_Backend/scripts/preprocess_tumor.py
+python preprocess.py
+python preprocess_tumor.py
 ```
 ### B3: Training huấn luyện mô hình (bỏ qua bước này vì khá mất thời gian và t đã train rồi)
 ```
-python AI_Backend/scripts/inference_check.py
+python inference_check.py
 ```
 ### B4: Inference (test)
 ```
-python AI_Backend/scripts/inference_check.py
+python inference_check.py
 ```
 
 ---
