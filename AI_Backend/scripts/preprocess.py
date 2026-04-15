@@ -5,7 +5,7 @@ import cv2
 from pathlib import Path
 
 # 1. Cấu hình đường dẫn
-BASE_DIR = Path(r'E:\hoc\python\Y_KHOA_AI\AI_Backend')
+BASE_DIR = Path(__file__).resolve().parent.parent
 RAW_IMG_DIR = BASE_DIR / 'data' / 'raw' / 'Liver_3D_Project' / 'Task03_Liver_rs' / 'imagesTr'
 RAW_MSK_DIR = BASE_DIR / 'data' / 'raw' / 'Liver_3D_Project' / 'Task03_Liver_rs' / 'labelsTr'
 PROCESSED_DIR = BASE_DIR / 'data' / 'processed' / 'liver'
