@@ -1,0 +1,20 @@
+# --- Cốt lõi cho Deep Learning (PyTorch) ---
+torch>=2.11.0
+torchvision>=0.26.0
+torchaudio>=2.11.0
+
+# --- Xử lý dữ liệu & Tính toán ---
+numpy>=2.4.4
+pandas
+nibabel>=5.4.2
+scipy
+
+# --- Xử lý ảnh & Hiển thị ---
+opencv-python>=4.13.0.92
+matplotlib>=3.10.8
+pillow>=12.2.0
+
+# --- Tiện ích hỗ trợ ---
+tqdm>=4.67.3
+colorama>=0.4.6
+scikit-learn
