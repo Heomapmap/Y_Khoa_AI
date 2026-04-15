@@ -18,3 +18,10 @@ pillow>=12.2.0
 tqdm>=4.67.3
 colorama>=0.4.6
 scikit-learn
+nibabel
+pydicom
+pillow
+numpy
+requests
+flask
+werkzeug
