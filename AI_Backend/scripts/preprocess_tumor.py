@@ -1,0 +1,63 @@
+import os
+import numpy as np
+import nibabel as nib
+import cv2
+from pathlib import Path
+from tqdm import tqdm
+
+
+
+CURRENT_DIR = Path(__file__).resolve().parent
+BASE_DIR = CURRENT_DIR.parent
+
+RAW_IMG_DIR = BASE_DIR / 'data' / 'raw' / 'Liver_3D_Project' / 'Task03_Liver_rs' / 'imagesTr'
+RAW_MSK_DIR = BASE_DIR / 'data' / 'raw' / 'Liver_3D_Project' / 'Task03_Liver_rs' / 'labelsTr'
+PROCESSED_DIR = BASE_DIR / 'data' / 'processed' / 'tumor'
+
+os.makedirs(PROCESSED_DIR, exist_ok=True)
+
+TARGET_SIZE = (256, 256)
+
+
+def preprocess_tumor_data():
+    image_files = sorted([f for f in os.listdir(RAW_IMG_DIR) if f.endswith('.nii')])
+    clahe = cv2.createCLAHE(clipLimit=2.0, tileGridSize=(8, 8))
+
+    final_images = []
+    final_masks_tumor = []
+
+    for f in tqdm(image_files, desc="Đang trích xuất Khối U"):
+        img_data = nib.load(RAW_IMG_DIR / f).get_fdata()
+        msk_data = nib.load(RAW_MSK_DIR / f).get_fdata()
+
+        for i in range(img_data.shape[2]):
+            slice_msk = msk_data[:, :, i]
+            has_tumor = np.any(slice_msk == 2)
+            has_liver = np.any(slice_msk == 1)
+
+            if has_tumor or (has_liver and np.random.random() < 0.1):
+                slice_img = img_data[:, :, i]
+
+                img_win = np.clip(slice_img, -20, 100)
+
+                img_res = cv2.resize(img_win, TARGET_SIZE)
+
+                img_255 = ((img_res - img_res.min()) / (img_res.max() - img_res.min() + 1e-8) * 255).astype(np.uint8)
+                img_enhanced = clahe.apply(img_255)
+
+                img_norm = img_enhanced / 255.0
+
+                t_mask = (slice_msk == 2).astype(np.uint8)
+                t_mask_res = cv2.resize(t_mask, TARGET_SIZE, interpolation=cv2.INTER_NEAREST)
+
+                final_images.append(img_norm)
+                final_masks_tumor.append(t_mask_res)
+
+    np.save(PROCESSED_DIR / "tumor_images.npy", np.array(final_images).astype(np.float32))
+    np.save(PROCESSED_DIR / "tumor_masks.npy", np.array(final_masks_tumor).astype(np.uint8))
+
+    print(f"✅ Xong! Đã tạo bộ dữ liệu Săn U với {len(final_images)} ảnh chất lượng.")
+
+
+if __name__ == "__main__":
+    preprocess_tumor_data()
